@@ -74,6 +74,10 @@ mouse.set_hover_focus(true)
 mouse.set_hover_focus_delay(0)
 mouse.set_follows_focus(false)
 
+-- Mouse gestures use the generic Option modifier.
+gesture.bind("drag", "alt", "move")
+gesture.bind("drag", "alt+shift", "resize")
+
 -- =========================================================
 -- Disable native KiwiDesk bars
 -- =========================================================
