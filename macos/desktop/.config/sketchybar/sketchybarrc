@@ -1,0 +1,94 @@
+#!/bin/bash
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
+
+BG=0xff181818
+FG=0xffe5e5e5
+ACCENT=0xffe5e5e5
+
+# Bar geometry
+sketchybar --bar \
+    position=top \
+    height=32 \
+    notch_display_height=32 \
+    notch_offset=0 \
+    margin=0 \
+    y_offset=0 \
+    corner_radius=0 \
+    border_width=0 \
+    blur_radius=0 \
+    shadow=off \
+    color=$BG \
+    padding_left=8 \
+    padding_right=8 \
+    display=all \
+    sticky=on \
+    topmost=window
+
+# Default item styling
+sketchybar --default \
+    icon.font="Menlo:Regular:12.0" \
+    icon.color=$FG \
+    icon.padding_left=6 \
+    icon.padding_right=6 \
+    label.font="Menlo:Regular:12.0" \
+    label.color=$FG \
+    label.padding_left=6 \
+    label.padding_right=6 \
+    background.height=24 \
+    background.corner_radius=0 \
+    background.drawing=off
+
+# KiwiDesk events
+sketchybar --add event kiwi_update
+
+# Workspace indicators
+sketchybar --add item workspaces left \
+    --set workspaces \
+    icon.drawing=off \
+    label.drawing=off \
+    padding_left=0 \
+    padding_right=0 \
+    update_freq=10 \
+    script="$PLUGIN_DIR/workspaces.sh" \
+    --subscribe workspaces kiwi_update display_change
+
+# Right-side modules, added from right to left
+
+# Clock and date
+sketchybar --add item clock right \
+    --set clock \
+    icon.drawing=off \
+    update_freq=10 \
+    padding_left=8 \
+    script="$PLUGIN_DIR/clock.sh"
+
+# Battery
+sketchybar --add item battery right \
+    --set battery \
+    icon="BAT" \
+    update_freq=30 \
+    padding_left=8 \
+    script="$PLUGIN_DIR/battery.sh" \
+    --subscribe battery power_source_change
+
+# Audio
+sketchybar --add item audio right \
+    --set audio \
+    icon="VOL" \
+    update_freq=10 \
+    padding_left=8 \
+    script="$PLUGIN_DIR/audio.sh" \
+    --subscribe audio volume_change
+
+# Network
+sketchybar --add item network right \
+    --set network \
+    icon="NET" \
+    update_freq=15 \
+    script="$PLUGIN_DIR/network.sh" \
+    --subscribe network wifi_change
+
+sketchybar --update

@@ -1,0 +1,18 @@
+# vi: ft=mconf
+
+font-size = 16
+
+keybind = "cmd+q=quit"
+keybind = "cmd+w=close_window"
+keybind = "cmd+n=new_window"
+
+keybind = "cmd+equal=increase_font_size:1"
+keybind = "cmd++=increase_font_size:1"
+keybind = "cmd+-=decrease_font_size:1"
+
+keybind = "cmd+c=copy_to_clipboard"
+keybind = "cmd+v=paste_from_clipboard"
+
+keybind = "cmd+shift+r=reload_config"
+
+config-file = "?custom"

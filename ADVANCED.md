@@ -1,7 +1,7 @@
 # Advanced manual installation
 
 This path is intended for advanced users who are comfortable managing their own packages, dotfile links and updates.
-For the supported Arch Linux x86-64 experience, use the [managed installation](./INSTALL.md) instead.
+Managed installation is also available for [Arch Linux x86-64](./INSTALL.md) and [macOS](./macos/README.md).
 
 ## Portable components
 
@@ -21,7 +21,7 @@ must also be installed manually; the font files are in `font/`.
 ## Dependencies
 
 Use the `SHELLS_DEPS`, `NEOVIM_DEPS`, `TERMINAL_DEPS` and `DESKTOP_DEPS` lists near the top of the
-[`marzeq-dotfiles`](./marzeq-dotfiles) script as the dependency reference. Map each listed Arch package one-to-one to its
+[Arch implementation](./arch/manage.sh) script as the dependency reference. Map each listed Arch package one-to-one to its
 equivalent on your distribution or macOS. You are responsible for installing, updating and troubleshooting those
 packages yourself.
 
@@ -30,7 +30,7 @@ update the packages you mapped from those dependency lists and re-run GNU Stow f
 
 ## Desktop and personal extras
 
-`desktop` is Linux-specific and targets Hyprland, so it is not supported on macOS. You can still Stow it manually on
+The root `desktop` package targets Hyprland. The [macOS desktop](./macos/README.md) lives under `macos/desktop`. You can still Stow it manually on
 other distributions, but you must resolve and manage its full dependency set yourself. In the managed path, installing
 `desktop` also installs `terminal`; reproduce that dependency manually if you want the setup as designed.
 

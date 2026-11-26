@@ -1,13 +1,13 @@
 # dotfiles
 
-This is my personal dotfiles repository for Hyprland, Neovim, and other applications.
+This is my personal dotfiles repository for Hyprland on Arch Linux, KiwiDesk on macOS, and shared applications.
 
 Every component is opt-in. Using only the desktop, only Neovim, only the shell configuration, or any combination of
 components is supported and encouraged; there is no need to adopt the entire setup.
 
 ## Components
 
-- **Desktop** — Hyprland with a custom GNOME-inspired shell and graphical settings.
+- **Desktop** — Hyprland with Ignis on Arch Linux, or KiwiDesk with SketchyBar on macOS.
 - **Neovim** — a ready-to-use configuration balancing minimalism with modern IDE features.
 - **Shells** — a shared Bash and Zsh environment.
 - **Terminal** — Ghostty configuration and its accompanying font.
@@ -17,8 +17,8 @@ components is supported and encouraged; there is no need to adopt the entire set
 Start with the **[managed installation](./INSTALL.md#managed-installation-recommended)** on Arch Linux x86-64. It is the
 easiest way to install one or more components and keep them updated.
 
-Using another distribution or macOS? See the
-**[advanced manual instructions](./ADVANCED.md)** instead. Existing users of the old installer should follow the
+On macOS, use the **[managed macOS installation](./macos/README.md)**. For other distributions, see the
+**[advanced manual instructions](./ADVANCED.md)**. Existing users of the old installer should follow the
 **[migration guide](./MIGRATION.md)**.
 
 ## Notes/info for customisation

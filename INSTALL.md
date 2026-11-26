@@ -3,8 +3,8 @@
 The managed installer is the recommended route for most users. It installs dependencies, applies only the components you
 choose and remembers them for future updates or removal.
 
-> The managed path requires Arch Linux x86-64. Advanced users on another distribution or macOS should use the separate
-> [manual installation guide](./ADVANCED.md).
+> This guide covers Arch Linux x86-64. On macOS, use the [managed macOS guide](./macos/README.md).
+> For other distributions, see the [manual installation guide](./ADVANCED.md).
 
 ## Managed installation (recommended)
 
@@ -118,5 +118,5 @@ marzeq-dotfiles remove all
 ## Other paths
 
 - Already using an older version of these dotfiles? Follow the [migration guide](./MIGRATION.md).
-- Using another distribution or macOS, or prefer to manage everything yourself? Follow the
+- Using another distribution or prefer to manage everything yourself? Follow the
   [advanced manual installation guide](./ADVANCED.md).
