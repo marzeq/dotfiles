@@ -35,7 +35,11 @@ stow_package() {
   shift 2
   if ! $DRY_RUN; then
     command -v stow >/dev/null || error "GNU Stow is required."
-    stow -d "$dir" -t "$HOME" -n -R "$@" "$package" || return
+    (
+      set -o pipefail
+      stow -d "$dir" -t "$HOME" -n -R "$@" "$package" 2>&1 |
+        awk '$0 != "WARNING: in simulation mode so not modifying filesystem."' >&2
+    ) || return
   fi
   run_or_echo stow -d "$dir" -t "$HOME" -R "$@" "$package"
 }
