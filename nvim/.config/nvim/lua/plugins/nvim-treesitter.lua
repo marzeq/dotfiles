@@ -49,7 +49,7 @@ return {
           require("nvim-treesitter.parsers").qk = {
             install_info = {
               url = "https://github.com/marzeq/tree-sitter-qk",
-              revision = "84e0edd3213d84bf59570985a01396c03407dcc8",
+              revision = "af03d4aa88a1c819fbdc73374bea697f56936e4f",
               queries = "queries",
             },
             tier = 2,

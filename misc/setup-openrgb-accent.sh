@@ -22,7 +22,7 @@ if ! id "${USER_NAME}" >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! systemctl list-unit-files openrgb.service >/dev/null 2>&1; then
+if [[ "$(systemctl show -p LoadState --value openrgb.service)" == "not-found" ]]; then
   echo "error: openrgb.service does not exist" >&2
   exit 1
 fi
@@ -57,6 +57,15 @@ if [[ "${MODE}" == "--remove" ]]; then
 
   systemctl daemon-reload
   exit 0
+fi
+
+if [[ "${MODE}" != "install" ]]; then
+  usage
+fi
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "error: python3 is required" >&2
+  exit 1
 fi
 
 mkdir -p "${OVERRIDE_DIR}"
@@ -113,16 +122,101 @@ cat > "${SWITCH_COMMAND}" <<EOF
 #!/usr/bin/env bash
 set -euo pipefail
 
-mkdir -p "${HOME_DIR}/.config/OpenRGB"
-
 accent_file="${HOME_DIR}/.local/share/ignis/accent.txt"
 
-if ! [ -f "\${accent_file}" ] || [[ "\${1:-}" == "off" ]]; then
-  openrgb --config ${HOME_DIR}/.config/OpenRGB --mode direct --color 000000
-  exit 0
+# Rescan devices before applying any colour, including black.
+# A failed rescan must not prevent colour application.
+if ! timeout 10s python3 - <<'PYTHON'
+import socket
+import struct
+
+HEADER = struct.Struct("<4sIII")
+
+REQUEST_PROTOCOL_VERSION = 40
+REQUEST_RESCAN_DEVICES = 140
+DETECTION_COMPLETE = 103
+
+PROTOCOL_VERSION = 6
+
+
+def receive(sock, size):
+    data = bytearray()
+
+    while len(data) < size:
+        chunk = sock.recv(size - len(data))
+
+        if not chunk:
+            raise ConnectionError("OpenRGB server disconnected")
+
+        data.extend(chunk)
+
+    return bytes(data)
+
+
+def send_packet(sock, packet_id, payload=b""):
+    sock.sendall(
+        HEADER.pack(b"ORGB", 0, packet_id, len(payload)) + payload
+    )
+
+
+def receive_packet(sock):
+    magic, device, packet_id, size = HEADER.unpack(
+        receive(sock, HEADER.size)
+    )
+
+    if magic != b"ORGB":
+        raise RuntimeError("Invalid OpenRGB packet")
+
+    return packet_id, receive(sock, size)
+
+
+with socket.create_connection(("127.0.0.1", 6742), timeout=10) as sock:
+    # Negotiate SDK protocol version.
+    send_packet(
+        sock,
+        REQUEST_PROTOCOL_VERSION,
+        struct.pack("<I", PROTOCOL_VERSION),
+    )
+
+    while True:
+        packet_id, payload = receive_packet(sock)
+
+        if packet_id == REQUEST_PROTOCOL_VERSION:
+            server_version = struct.unpack("<I", payload)[0]
+            break
+
+    if server_version < PROTOCOL_VERSION:
+        raise RuntimeError(
+            f"OpenRGB SDK protocol 6 required; server supports {server_version}"
+        )
+
+    # Trigger server-side device detection.
+    send_packet(sock, REQUEST_RESCAN_DEVICES)
+
+    # Wait until device detection has completed.
+    while True:
+        packet_id, payload = receive_packet(sock)
+
+        if packet_id == DETECTION_COMPLETE:
+            break
+PYTHON
+then
+  echo "warning: OpenRGB device rescan failed; applying colour anyway" >&2
 fi
-openrgb --config ${HOME_DIR}/.config/OpenRGB --mode direct --color \$(cat ${HOME_DIR}/.local/share/ignis/accent.txt)
+
+# Determine the requested colour.
+if [[ ! -f "\${accent_file}" || "\${1:-}" == "off" ]]; then
+  colour="000000"
+else
+  colour="\$(cat "\${accent_file}")"
+fi
+
+# Apply the colour through the running SDK server.
+openrgb --client 127.0.0.1:6742 \
+  --mode direct \
+  --color "\${colour}"
 EOF
+
 chmod +x "${SWITCH_COMMAND}"
 
 systemctl daemon-reload

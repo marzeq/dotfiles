@@ -7,6 +7,10 @@ hl.config {
 	},
 }
 
+hl.on("hyprland.start", function()
+  hl.exec_cmd("hyprpm reload")
+end)
+
 local home = os.getenv("HOME")
 local config = home .. "/.config/hypr"
 local ignisData = home .. "/.local/share/ignis"
@@ -293,14 +297,14 @@ bind("focus_up_arrow", binding("up"), hl.dsp.focus { direction = "up" })
 bind("focus_right_arrow", binding("right"), hl.dsp.focus { direction = "right" })
 
 -- move windows
-bind("move_up_h", binding("H", { "SHIFT" }), hl.dsp.window.move { direction = "up" })
+bind("move_left_h", binding("H", { "SHIFT" }), hl.dsp.window.move { direction = "left" })
 bind("move_down_j", binding("J", { "SHIFT" }), hl.dsp.window.move { direction = "down" })
-bind("move_left_k", binding("K", { "SHIFT" }), hl.dsp.window.move { direction = "left" })
+bind("move_up_k", binding("K", { "SHIFT" }), hl.dsp.window.move { direction = "up" })
 bind("move_right_l", binding("L", { "SHIFT" }), hl.dsp.window.move { direction = "right" })
 
-bind("move_up_arrow", binding("left", { "SHIFT" }), hl.dsp.window.move { direction = "up" })
+bind("move_left_arrow", binding("left", { "SHIFT" }), hl.dsp.window.move { direction = "left" })
 bind("move_down_arrow", binding("down", { "SHIFT" }), hl.dsp.window.move { direction = "down" })
-bind("move_left_arrow", binding("up", { "SHIFT" }), hl.dsp.window.move { direction = "left" })
+bind("move_up_arrow", binding("up", { "SHIFT" }), hl.dsp.window.move { direction = "up" })
 bind("move_right_arrow", binding("right", { "SHIFT" }), hl.dsp.window.move { direction = "right" })
 
 bind("fullscreen", binding("F", { "SHIFT" }), hl.dsp.window.fullscreen())
@@ -583,7 +587,3 @@ if file_exists(hyprlandCustom) then
     end
   end
 end
-
-hl.on("hyprland.start", function()
-  hl.exec_cmd("hyprpm reload")
-end)
