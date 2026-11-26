@@ -117,11 +117,6 @@ local directions = {
     j = "down",
     k = "up",
     l = "right",
-
-    left  = "left",
-    down  = "down",
-    up    = "up",
-    right = "right",
 }
 
 for key, direction in pairs(directions) do
