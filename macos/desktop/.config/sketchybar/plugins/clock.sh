@@ -1,4 +1,4 @@
 #!/bin/bash
 
 sketchybar --set "$NAME" \
-    label="$(date '+%d/%m %H:%M')"
+    label="$(LC_ALL=C date '+%a %d %b %H:%M:%S')"

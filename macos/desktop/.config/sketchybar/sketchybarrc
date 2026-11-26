@@ -61,7 +61,7 @@ sketchybar --add item workspaces left \
 sketchybar --add item clock right \
     --set clock \
     icon.drawing=off \
-    update_freq=10 \
+    update_freq=1 \
     padding_left=8 \
     script="$PLUGIN_DIR/clock.sh"
 
