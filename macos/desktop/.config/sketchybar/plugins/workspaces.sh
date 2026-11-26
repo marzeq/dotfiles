@@ -32,36 +32,40 @@ while IFS=$'\t' read -r id shown count; do
     item="kiwi.space.$id"
 
     if ! sketchybar --query "$item" >/dev/null 2>&1; then
+        # Optically center these Menlo digits without changing the label width.
+        label_offset=0
+        case "$id" in
+            1|2) label_offset=1 ;;
+        esac
+
         sketchybar --add item "$item" left \
             --set "$item" \
             icon.drawing=off \
             label="$id" \
             label.width=18 \
             label.align=center \
-            label.padding_left=-1 \
-            label.padding_right=1 \
+            label.padding_left="$((-label_offset))" \
+            label.padding_right="$label_offset" \
             label.y_offset=1 \
+            label.background.height=18 \
+            label.background.corner_radius=9 \
+            label.background.color=$ACCENT \
             padding_left=5 \
             padding_right=5 \
-            background.height=18 \
-            background.corner_radius=9 \
-            background.padding_left=0 \
-            background.padding_right=0 \
             click_script="kiwidesk focus_space $id"
     fi
 
     if [[ "$shown" == "true" ]]; then
         sketchybar --set "$item" \
-            background.drawing=on \
-            background.color=$ACCENT \
+            label.background.drawing=on \
             label.color=$BG
     elif [[ "$count" -gt 0 ]]; then
         sketchybar --set "$item" \
-            background.drawing=off \
+            label.background.drawing=off \
             label.color=$FG
     else
         sketchybar --set "$item" \
-            background.drawing=off \
+            label.background.drawing=off \
             label.color=$DIM
     fi
 
