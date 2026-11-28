@@ -73,7 +73,7 @@ function git_status() {
     substr($0,2,1) != " " { unstaged++ }
     END {
       if (branch != "")
-        printf "%s %d %d %d", branch, staged+0, unstaged+0, untracked+0
+        printf "%s\t%d\t%d\t%d", branch, staged+0, unstaged+0, untracked+0
     }
   '
 }
@@ -92,7 +92,7 @@ function prompt() {
   gi=$(git_status)
 
   if [[ -n $gi ]]; then
-    read -r gb staged unstaged untracked <<< "$gi"
+    IFS=$'\t' read -r gb staged unstaged untracked <<< "$gi"
     local BRANCH_FORMAT=" ${dim}${gb}${reset}"
 
     (( unstaged > 0 ))  && RPROMPT="${yellow}${unstaged}*${reset} $RPROMPT"
